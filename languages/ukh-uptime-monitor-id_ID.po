@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UKH Uptime Monitor 1.0.5\n"
+"Report-Msgid-Bugs-To: https://www.ukhtechnologies.my.id/ukh-uptime-monitor\n"
+"POT-Creation-Date: 2026-11-12 20:45+0700\n"
+"PO-Revision-Date: 2026-11-12 20:45+0700\n"
+"Last-Translator: UKH Technologies <ukhtechnologies@gmail.com>\n"
+"Language-Team: Indonesian\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Every 5 Minutes"
+msgstr "Setiap 5 Menit"
+
+msgid "Checking..."
+msgstr "Memeriksa..."
+
+msgid "Site appears DOWN"
+msgstr "Situs tampaknya DOWN"
+
+msgid "Site is UP"
+msgstr "Situs UP"
+
+msgid "Error occurred"
+msgstr "Terjadi kesalahan"
+
+msgid "Check Now"
+msgstr "Periksa Sekarang"
+
+msgid "Request failed"
+msgstr "Permintaan gagal"
+
+msgid "[DOWN] %s is offline!"
+msgstr "[DOWN] %s sedang offline!"
+
+msgid "Uptime Alert: %s is DOWN\n\nSite: %s\nDetected at: %s\nError: %s\nResponse time: %sms\n\nPlease check your site immediately.\nDashboard: %s"
+msgstr "Peringatan Uptime: %s sedang DOWN\n\nSitus: %s\nTerdeteksi pada: %s\nKesalahan: %s\nWaktu respons: %sms\n\nSegera periksa situs Anda.\nDasbor: %s"
+
+msgid "No response"
+msgstr "Tidak ada respons"
+
+msgid "[UP] %s is back online"
+msgstr "[UP] %s kembali online"
+
+msgid "Uptime Alert: %s is back ONLINE\n\nSite: %s\nRestored at: %s\nDowntime duration: %s\nResponse time: %sms\n\nDashboard: %s"
+msgstr "Peringatan Uptime: %s kembali ONLINE\n\nSitus: %s\nPulih pada: %s\nDurasi downtime: %s\nWaktu respons: %sms\n\nDasbor: %s"
+
+msgid "unknown"
+msgstr "tidak diketahui"
+
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d detik"
+msgstr[1] "%d detik"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d menit"
+msgstr[1] "%d menit"
+
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d jam"
+msgstr[1] "%d jam"
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d hari"
+msgstr[1] "%d hari"
+
+msgid "Check completed. Site status updated."
+msgstr "Pemeriksaan selesai. Status situs diperbarui."
+
+msgid "Your site is currently DOWN!"
+msgstr "Situs Anda sedang DOWN!"
+
+msgid "Since: %s"
+msgstr "Sejak: %s"
+
+msgid "Mark as Resolved"
+msgstr "Tandai Sudah Teratasi"
+
+msgid "Your site is UP and running."
+msgstr "Situs Anda UP dan berjalan."
+
+msgid "Last check: %s — %sms"
+msgstr "Pemeriksaan terakhir: %s — %sms"
+
+msgid "24 Hours"
+msgstr "24 Jam"
+
+msgid "7 Days"
+msgstr "7 Hari"
+
+msgid "30 Days"
+msgstr "30 Hari"
+
+msgid "Avg Response"
+msgstr "Rata-rata Respons"
+
+msgid "Uptime"
+msgstr "Uptime"
+
+msgid "Last 24h"
+msgstr "24 jam terakhir"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Site URL"
+msgstr "URL Situs"
+
+msgid "URL to monitor. Default: your site URL."
+msgstr "URL yang dipantau. Default: URL situs Anda."
+
+msgid "Alert Email"
+msgstr "Email Peringatan"
+
+msgid "Email to receive alerts when site goes down."
+msgstr "Email penerima peringatan saat situs down."
+
+msgid "Show Credit"
+msgstr "Tampilkan Kredit"
+
+msgid "Display \"Powered by UKH Uptime Monitor\" on the public status page."
+msgstr "Tampilkan \"Powered by UKH Uptime Monitor\" di halaman status publik."
+
+msgid "Optional. Off by default."
+msgstr "Opsional. Mati secara default."
+
+msgid "Save Settings"
+msgstr "Simpan Pengaturan"
+
+msgid "Recent Checks"
+msgstr "Pemeriksaan Terakhir"
+
+msgid "Time"
+msgstr "Waktu"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Response"
+msgstr "Respons"
+
+msgid "Error"
+msgstr "Kesalahan"
+
+msgid "No checks recorded yet. Click \"Check Now\" to start."
+msgstr "Belum ada pemeriksaan tercatat. Klik \"Periksa Sekarang\" untuk memulai."
+
+msgid "Total checks: %s"
+msgstr "Total pemeriksaan: %s"
+
+msgid "System Status"
+msgstr "Status Sistem"
+
+msgid "Current Status: DOWN"
+msgstr "Status Saat Ini: DOWN"
+
+msgid "We're working on restoring service."
+msgstr "Kami sedang berusaha memulihkan layanan."
+
+msgid "All Systems Operational"
+msgstr "Semua Sistem Beroperasi"
+
+msgid "Uptime (30 days)"
+msgstr "Uptime (30 hari)"
+
+msgid "Response Time (24h avg)"
+msgstr "Waktu Respons (rata-rata 24 jam)"
+
+msgid "Last Check"
+msgstr "Pemeriksaan Terakhir"
+
+msgid "Powered by"
+msgstr "Didukung oleh"
+
+msgid "Site is DOWN"
+msgstr "Situs DOWN"
+
+msgid "24h Uptime:"
+msgstr "Uptime 24 jam:"
+
+msgid "Last check:"
+msgstr "Pemeriksaan terakhir:"
+
+msgid "Response:"
+msgstr "Respons:"
+
+msgid "Avg response (24h):"
+msgstr "Rata-rata respons (24 jam):"
+
+msgid "View Dashboard →"
+msgstr "Lihat Dasbor →"

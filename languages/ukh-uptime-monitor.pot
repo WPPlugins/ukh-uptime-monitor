@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UKH Uptime Monitor 1.0.5\n"
+"Report-Msgid-Bugs-To: https://www.ukhtechnologies.my.id/ukh-uptime-monitor\n"
+"POT-Creation-Date: 2026-11-12 20:45+0700\n"
+"PO-Revision-Date: 2026-11-12 20:45+0700\n"
+"Last-Translator: UKH Technologies <ukhtechnologies@gmail.com>\n"
+"Language-Team: Indonesian\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Every 5 Minutes"
+msgstr ""
+
+msgid "Checking..."
+msgstr ""
+
+msgid "Site appears DOWN"
+msgstr ""
+
+msgid "Site is UP"
+msgstr ""
+
+msgid "Error occurred"
+msgstr ""
+
+msgid "Check Now"
+msgstr ""
+
+msgid "Request failed"
+msgstr ""
+
+msgid "[DOWN] %s is offline!"
+msgstr ""
+
+msgid "Uptime Alert: %s is DOWN\n\nSite: %s\nDetected at: %s\nError: %s\nResponse time: %sms\n\nPlease check your site immediately.\nDashboard: %s"
+msgstr ""
+
+msgid "No response"
+msgstr ""
+
+msgid "[UP] %s is back online"
+msgstr ""
+
+msgid "Uptime Alert: %s is back ONLINE\n\nSite: %s\nRestored at: %s\nDowntime duration: %s\nResponse time: %sms\n\nDashboard: %s"
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Check completed. Site status updated."
+msgstr ""
+
+msgid "Your site is currently DOWN!"
+msgstr ""
+
+msgid "Since: %s"
+msgstr ""
+
+msgid "Mark as Resolved"
+msgstr ""
+
+msgid "Your site is UP and running."
+msgstr ""
+
+msgid "Last check: %s — %sms"
+msgstr ""
+
+msgid "24 Hours"
+msgstr ""
+
+msgid "7 Days"
+msgstr ""
+
+msgid "30 Days"
+msgstr ""
+
+msgid "Avg Response"
+msgstr ""
+
+msgid "Uptime"
+msgstr ""
+
+msgid "Last 24h"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Site URL"
+msgstr ""
+
+msgid "URL to monitor. Default: your site URL."
+msgstr ""
+
+msgid "Alert Email"
+msgstr ""
+
+msgid "Email to receive alerts when site goes down."
+msgstr ""
+
+msgid "Show Credit"
+msgstr ""
+
+msgid "Display \"Powered by UKH Uptime Monitor\" on the public status page."
+msgstr ""
+
+msgid "Optional. Off by default."
+msgstr ""
+
+msgid "Save Settings"
+msgstr ""
+
+msgid "Recent Checks"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Response"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "No checks recorded yet. Click \"Check Now\" to start."
+msgstr ""
+
+msgid "Total checks: %s"
+msgstr ""
+
+msgid "System Status"
+msgstr ""
+
+msgid "Current Status: DOWN"
+msgstr ""
+
+msgid "We're working on restoring service."
+msgstr ""
+
+msgid "All Systems Operational"
+msgstr ""
+
+msgid "Uptime (30 days)"
+msgstr ""
+
+msgid "Response Time (24h avg)"
+msgstr ""
+
+msgid "Last Check"
+msgstr ""
+
+msgid "Powered by"
+msgstr ""
+
+msgid "Site is DOWN"
+msgstr ""
+
+msgid "24h Uptime:"
+msgstr ""
+
+msgid "Last check:"
+msgstr ""
+
+msgid "Response:"
+msgstr ""
+
+msgid "Avg response (24h):"
+msgstr ""
+
+msgid "View Dashboard →"
+msgstr ""

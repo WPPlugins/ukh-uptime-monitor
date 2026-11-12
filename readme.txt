@@ -4,7 +4,7 @@ Tags: uptime monitor, downtime alert, website monitoring, email alerts, status p
 Requires at least: 5.8
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,7 +87,18 @@ Use the support forum on WordPress.org. Please include your WordPress version, t
 
 If the plugin saved you from a silent outage, please leave a review on WordPress.org — it is the single biggest help for a free plugin, and it helps other site owners find it.
 
+== Screenshots ==
+
+1. Uptime dashboard — uptime stats for 24 hours, 7 days and 30 days, plus response time.
+2. Settings — set your alert email and test with "Check Now".
+3. Email alert — the downtime alert you receive the moment your site goes down.
+4. Public status page — the `[ukhug_status]` status page your visitors see.
+5. Dashboard widget and activity log — quick status from the dashboard and 90 days of check history.
+
 == Changelog ==
+
+= 1.0.5 =
+* Added: Indonesian (id_ID) translation — admin dashboard, settings, emails, status page and dashboard widget are now fully translatable; the text domain is loaded from the languages folder.
 
 = 1.0.4 =
 * Updated: Listing text rewritten for clarity — what the plugin does, who it is for, and that no external service is needed.

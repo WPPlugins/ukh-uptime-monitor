@@ -3,7 +3,7 @@
  * Plugin Name: UKH Uptime Monitor
  * Plugin URI:  https://www.ukhtechnologies.my.id/ukh-uptime-monitor
  * Description: Know the moment your WordPress site goes down — free uptime monitoring with instant email alerts, response-time tracking and a public status page.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: UKH Technologies
  * Author URI: https://www.ukhtechnologies.my.id
  * License: GPLv2 or later
@@ -15,7 +15,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('UKHUG_VERSION', '1.0.4');
+define('UKHUG_VERSION', '1.0.5');
 define('UKHUG_PATH', plugin_dir_path(__FILE__));
 define('UKHUG_URL', plugin_dir_url(__FILE__));
 define('UKHUG_TABLE', 'ukhug_logs');
@@ -35,6 +35,7 @@ class UKHUG_Monitor {
         register_activation_hook(__FILE__, [$this, 'activate']);
         register_deactivation_hook(__FILE__, [$this, 'deactivate']);
 
+        add_action('plugins_loaded', [$this, 'load_textdomain']);
         add_action('admin_menu', [$this, 'admin_menu']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('wp_ajax_ukhug_check_now', [$this, 'ajax_check_now']);
@@ -47,6 +48,10 @@ class UKHUG_Monitor {
         add_action('wp_dashboard_setup', [$this, 'dashboard_widget']);
 
         add_action('admin_init', [$this, 'register_settings']);
+    }
+
+    public function load_textdomain() {
+        load_plugin_textdomain('ukh-uptime-monitor', false, dirname(plugin_basename(__FILE__)) . '/languages/');
     }
 
     public function activate() {
@@ -114,6 +119,14 @@ class UKHUG_Monitor {
         wp_localize_script('ukhug-admin', 'UKHUG', [
             'ajaxurl' => admin_url('admin-ajax.php'),
             'nonce'   => wp_create_nonce('ukhug_nonce'),
+            'i18n'    => [
+                'checking'       => __('Checking...', 'ukh-uptime-monitor'),
+                'site_down'      => __('Site appears DOWN', 'ukh-uptime-monitor'),
+                'site_up'        => __('Site is UP', 'ukh-uptime-monitor'),
+                'error'          => __('Error occurred', 'ukh-uptime-monitor'),
+                'check_now'      => __('Check Now', 'ukh-uptime-monitor'),
+                'request_failed' => __('Request failed', 'ukh-uptime-monitor'),
+            ],
         ]);
     }
 
@@ -171,32 +184,21 @@ class UKHUG_Monitor {
         $blog_name = get_bloginfo('name');
 
         if ($type === 'down') {
-            $subject = sprintf('[DOWN] %s is offline!', $blog_name);
-            $body = sprintf(
-                "⚠️ Uptime Alert: %s is DOWN\n\n" .
-                "Site: %s\n" .
-                "Detected at: %s\n" .
-                "Error: %s\n" .
-                "Response time: %sms\n\n" .
-                "Please check your site immediately.\n" .
-                "Dashboard: %s",
+            $subject = sprintf(__('[DOWN] %s is offline!', 'ukh-uptime-monitor'), $blog_name);
+            $body = "⚠️ " . sprintf(
+                __("Uptime Alert: %s is DOWN\n\nSite: %s\nDetected at: %s\nError: %s\nResponse time: %sms\n\nPlease check your site immediately.\nDashboard: %s", 'ukh-uptime-monitor'),
                 $blog_name,
                 $site_url,
                 current_time('mysql'),
-                $error_msg ?: 'No response',
+                $error_msg ?: __('No response', 'ukh-uptime-monitor'),
                 $response_time,
                 admin_url('admin.php?page=ukh-uptime-monitor')
             );
         } else {
-            $duration = $down_since ? $this->calc_duration($down_since) : 'unknown';
-            $subject = sprintf('[UP] %s is back online', $blog_name);
-            $body = sprintf(
-                "✅ Uptime Alert: %s is back ONLINE\n\n" .
-                "Site: %s\n" .
-                "Restored at: %s\n" .
-                "Downtime duration: %s\n" .
-                "Response time: %sms\n\n" .
-                "Dashboard: %s",
+            $duration = $down_since ? $this->calc_duration($down_since) : __('unknown', 'ukh-uptime-monitor');
+            $subject = sprintf(__('[UP] %s is back online', 'ukh-uptime-monitor'), $blog_name);
+            $body = "✅ " . sprintf(
+                __("Uptime Alert: %s is back ONLINE\n\nSite: %s\nRestored at: %s\nDowntime duration: %s\nResponse time: %sms\n\nDashboard: %s", 'ukh-uptime-monitor'),
                 $blog_name,
                 $site_url,
                 current_time('mysql'),
@@ -214,10 +216,21 @@ class UKHUG_Monitor {
         $now = time();
         $diff = $now - $then;
 
-        if ($diff < 60) return $diff . ' seconds';
-        if ($diff < 3600) return floor($diff / 60) . ' minutes';
-        if ($diff < 86400) return floor($diff / 3600) . ' hours ' . floor(($diff % 3600) / 60) . ' minutes';
-        return floor($diff / 86400) . ' days ' . floor(($diff % 86400) / 3600) . ' hours';
+        if ($diff < 60) return sprintf(_n('%d second', '%d seconds', $diff, 'ukh-uptime-monitor'), $diff);
+        if ($diff < 3600) {
+            $m = floor($diff / 60);
+            return sprintf(_n('%d minute', '%d minutes', $m, 'ukh-uptime-monitor'), $m);
+        }
+        if ($diff < 86400) {
+            $h = floor($diff / 3600);
+            $m = floor(($diff % 3600) / 60);
+            return sprintf(_n('%d hour', '%d hours', $h, 'ukh-uptime-monitor'), $h) . ' ' .
+                   sprintf(_n('%d minute', '%d minutes', $m, 'ukh-uptime-monitor'), $m);
+        }
+        $d = floor($diff / 86400);
+        $h = floor(($diff % 86400) / 3600);
+        return sprintf(_n('%d day', '%d days', $d, 'ukh-uptime-monitor'), $d) . ' ' .
+               sprintf(_n('%d hour', '%d hours', $h, 'ukh-uptime-monitor'), $h);
     }
 
     public function admin_page() {
@@ -271,7 +284,7 @@ class UKHUG_Monitor {
 
         wp_send_json([
             'success' => true,
-            'message' => 'Check completed. Site status updated.',
+            'message' => __('Check completed. Site status updated.', 'ukh-uptime-monitor'),
             'is_down' => get_option('ukhug_is_down', 0),
         ]);
     }

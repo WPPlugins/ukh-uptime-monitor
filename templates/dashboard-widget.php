@@ -1,21 +1,21 @@
 <?php if (!defined('ABSPATH')) exit; ?>
 <div class="ukhug-widget">
     <?php if ($is_down): ?>
-        <p style="color:#dc3545;font-weight:bold;">⚠️ Site is DOWN</p>
+        <p style="color:#dc3545;font-weight:bold;">⚠️ <?php esc_html_e('Site is DOWN', 'ukh-uptime-monitor'); ?></p>
     <?php else: ?>
-        <p style="color:#28a745;font-weight:bold;">✅ Site is UP</p>
+        <p style="color:#28a745;font-weight:bold;">✅ <?php esc_html_e('Site is UP', 'ukh-uptime-monitor'); ?></p>
     <?php endif; ?>
 
-    <p><strong>24h Uptime:</strong> <?php echo esc_html($uptime_24h); ?>%</p>
+    <p><strong><?php esc_html_e('24h Uptime:', 'ukh-uptime-monitor'); ?></strong> <?php echo esc_html($uptime_24h); ?>%</p>
 
     <?php if ($last): ?>
-        <p><strong>Last check:</strong> <?php echo esc_html($last->check_time); ?></p>
-        <p><strong>Response:</strong> <?php echo esc_html($last->response_time); ?>ms</p>
+        <p><strong><?php esc_html_e('Last check:', 'ukh-uptime-monitor'); ?></strong> <?php echo esc_html($last->check_time); ?></p>
+        <p><strong><?php esc_html_e('Response:', 'ukh-uptime-monitor'); ?></strong> <?php echo esc_html($last->response_time); ?>ms</p>
     <?php endif; ?>
 
     <?php if ($avg): ?>
-        <p><strong>Avg response (24h):</strong> <?php echo esc_html(round($avg, 2)); ?>ms</p>
+        <p><strong><?php esc_html_e('Avg response (24h):', 'ukh-uptime-monitor'); ?></strong> <?php echo esc_html(round($avg, 2)); ?>ms</p>
     <?php endif; ?>
 
-    <p><a href="<?php echo esc_url(admin_url('admin.php?page=ukh-uptime-monitor')); ?>">View Dashboard →</a></p>
+    <p><a href="<?php echo esc_url(admin_url('admin.php?page=ukh-uptime-monitor')); ?>"><?php esc_html_e('View Dashboard →', 'ukh-uptime-monitor'); ?></a></p>
 </div>

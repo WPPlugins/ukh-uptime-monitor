@@ -2,7 +2,7 @@ jQuery(document).ready(function($) {
     // Check Now button
     $('#ukhug-check-now').on('click', function() {
         var btn = $(this);
-        btn.prop('disabled', true).text('Checking...');
+        btn.prop('disabled', true).text(UKHUG.i18n.checking);
         $('#ukhug-status').text('');
 
         $.post(UKHUG.ajaxurl, {
@@ -10,15 +10,15 @@ jQuery(document).ready(function($) {
             nonce: UKHUG.nonce
         }, function(res) {
             if (res.success) {
-                $('#ukhug-status').text(res.is_down ? '⚠️ Site appears DOWN' : '✅ Site is UP');
+                $('#ukhug-status').text(res.is_down ? '⚠️ ' + UKHUG.i18n.site_down : '✅ ' + UKHUG.i18n.site_up);
                 setTimeout(function() { location.reload(); }, 1500);
             } else {
-                $('#ukhug-status').text('Error occurred');
+                $('#ukhug-status').text(UKHUG.i18n.error);
             }
-            btn.prop('disabled', false).text('🔄 Check Now');
+            btn.prop('disabled', false).text('🔄 ' + UKHUG.i18n.check_now);
         }).fail(function() {
-            $('#ukhug-status').text('Request failed');
-            btn.prop('disabled', false).text('🔄 Check Now');
+            $('#ukhug-status').text(UKHUG.i18n.request_failed);
+            btn.prop('disabled', false).text('🔄 ' + UKHUG.i18n.check_now);
         });
     });
 
