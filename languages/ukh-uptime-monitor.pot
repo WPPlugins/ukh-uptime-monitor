@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UKH Uptime Monitor 1.0.5\n"
+"Project-Id-Version: UKH Uptime Monitor 1.1.0\n"
 "Report-Msgid-Bugs-To: https://www.ukhtechnologies.my.id/ukh-uptime-monitor\n"
 "POT-Creation-Date: 2026-11-12 20:45+0700\n"
 "PO-Revision-Date: 2026-11-12 20:45+0700\n"
@@ -195,4 +195,52 @@ msgid "Avg response (24h):"
 msgstr ""
 
 msgid "View Dashboard →"
+msgstr ""
+
+msgid "Telegram Alerts"
+msgstr ""
+
+msgid "Get instant alerts in Telegram when your site goes down. Create a bot with @BotFather, then paste the bot token and your chat ID below."
+msgstr ""
+
+msgid "Enable Telegram alerts"
+msgstr ""
+
+msgid "Send down and recovery alerts to Telegram as well as email."
+msgstr ""
+
+msgid "Bot Token"
+msgstr ""
+
+msgid "Token from @BotFather. Keep it secret — anyone with this token can control your bot."
+msgstr ""
+
+msgid "Chat ID"
+msgstr ""
+
+msgid "Your Telegram chat ID. Message @userinfobot to find yours."
+msgstr ""
+
+msgid "Send Test Message"
+msgstr ""
+
+msgid "Testing..."
+msgstr ""
+
+msgid "Test message sent. Check Telegram."
+msgstr ""
+
+msgid "Test failed. Check the bot token and chat ID."
+msgstr ""
+
+msgid "Uptime Alert: %s is DOWN\nSite: %s\nDetected at: %s\nError: %s"
+msgstr ""
+
+msgid "Uptime Alert: %s is back ONLINE\nSite: %s\nRestored at: %s\nDowntime duration: %s"
+msgstr ""
+
+msgid "Telegram is not configured. Enable it and fill in the bot token and chat ID first."
+msgstr ""
+
+msgid "UKH Uptime Monitor: test message from %s. Telegram alerts are working."
 msgstr ""

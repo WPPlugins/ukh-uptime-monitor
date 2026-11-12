@@ -87,8 +87,40 @@
                 </td>
             </tr>
         </table>
+
+    <h2><?php esc_html_e('Telegram Alerts', 'ukh-uptime-monitor'); ?></h2>
+    <p><?php esc_html_e('Get instant alerts in Telegram when your site goes down. Create a bot with @BotFather, then paste the bot token and your chat ID below.', 'ukh-uptime-monitor'); ?></p>
+        <table class="form-table">
+            <tr>
+                <th scope="row"><label for="ukhug_telegram_enabled"><?php esc_html_e('Enable Telegram alerts', 'ukh-uptime-monitor'); ?></label></th>
+                <td>
+                    <label>
+                        <input type="checkbox" id="ukhug_telegram_enabled" name="ukhug_telegram_enabled" value="1" <?php checked(get_option('ukhug_telegram_enabled', 0), 1); ?> />
+                        <?php esc_html_e('Send down and recovery alerts to Telegram as well as email.', 'ukh-uptime-monitor'); ?>
+                    </label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="ukhug_telegram_token"><?php esc_html_e('Bot Token', 'ukh-uptime-monitor'); ?></label></th>
+                <td>
+                    <input type="password" id="ukhug_telegram_token" name="ukhug_telegram_token" value="<?php echo esc_attr(get_option('ukhug_telegram_token', '')); ?>" class="regular-text" autocomplete="off" />
+                    <p class="description"><?php esc_html_e('Token from @BotFather. Keep it secret — anyone with this token can control your bot.', 'ukh-uptime-monitor'); ?></p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="ukhug_telegram_chat_id"><?php esc_html_e('Chat ID', 'ukh-uptime-monitor'); ?></label></th>
+                <td>
+                    <input type="text" id="ukhug_telegram_chat_id" name="ukhug_telegram_chat_id" value="<?php echo esc_attr(get_option('ukhug_telegram_chat_id', '')); ?>" class="regular-text" />
+                    <p class="description"><?php esc_html_e('Your Telegram chat ID. Message @userinfobot to find yours.', 'ukh-uptime-monitor'); ?></p>
+                </td>
+            </tr>
+        </table>
         <?php submit_button(__('Save Settings', 'ukh-uptime-monitor')); ?>
     </form>
+    <div class="ukhug-actions">
+        <button type="button" id="ukhug-test-telegram" class="button"><?php esc_html_e('Send Test Message', 'ukh-uptime-monitor'); ?></button>
+        <span id="ukhug-telegram-status"></span>
+    </div>
 
     <h2><?php esc_html_e('Recent Checks', 'ukh-uptime-monitor'); ?></h2>
     <table class="wp-list-table widefat fixed striped">

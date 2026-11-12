@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UKH Uptime Monitor 1.0.5\n"
+"Project-Id-Version: UKH Uptime Monitor 1.1.0\n"
 "Report-Msgid-Bugs-To: https://www.ukhtechnologies.my.id/ukh-uptime-monitor\n"
 "POT-Creation-Date: 2026-11-12 20:45+0700\n"
 "PO-Revision-Date: 2026-11-12 20:45+0700\n"
@@ -196,3 +196,51 @@ msgstr "Rata-rata respons (24 jam):"
 
 msgid "View Dashboard →"
 msgstr "Lihat Dasbor →"
+
+msgid "Telegram Alerts"
+msgstr "Peringatan Telegram"
+
+msgid "Get instant alerts in Telegram when your site goes down. Create a bot with @BotFather, then paste the bot token and your chat ID below."
+msgstr "Dapatkan peringatan instan di Telegram saat situs down. Buat bot lewat @BotFather, lalu tempel token bot dan chat ID Anda di bawah ini."
+
+msgid "Enable Telegram alerts"
+msgstr "Aktifkan peringatan Telegram"
+
+msgid "Send down and recovery alerts to Telegram as well as email."
+msgstr "Kirim peringatan down dan pulih ke Telegram selain email."
+
+msgid "Bot Token"
+msgstr "Token Bot"
+
+msgid "Token from @BotFather. Keep it secret — anyone with this token can control your bot."
+msgstr "Token dari @BotFather. Rahasiakan — siapa pun yang punya token ini bisa mengendalikan bot Anda."
+
+msgid "Chat ID"
+msgstr "Chat ID"
+
+msgid "Your Telegram chat ID. Message @userinfobot to find yours."
+msgstr "Chat ID Telegram Anda. Kirim pesan ke @userinfobot untuk mengetahuinya."
+
+msgid "Send Test Message"
+msgstr "Kirim Pesan Uji"
+
+msgid "Testing..."
+msgstr "Menguji..."
+
+msgid "Test message sent. Check Telegram."
+msgstr "Pesan uji terkirim. Periksa Telegram."
+
+msgid "Test failed. Check the bot token and chat ID."
+msgstr "Pengujian gagal. Periksa token bot dan chat ID."
+
+msgid "Uptime Alert: %s is DOWN\nSite: %s\nDetected at: %s\nError: %s"
+msgstr "Peringatan Uptime: %s sedang DOWN\nSitus: %s\nTerdeteksi pada: %s\nKesalahan: %s"
+
+msgid "Uptime Alert: %s is back ONLINE\nSite: %s\nRestored at: %s\nDowntime duration: %s"
+msgstr "Peringatan Uptime: %s kembali ONLINE\nSitus: %s\nPulih pada: %s\nDurasi downtime: %s"
+
+msgid "Telegram is not configured. Enable it and fill in the bot token and chat ID first."
+msgstr "Telegram belum dikonfigurasi. Aktifkan dulu dan isi token bot serta chat ID."
+
+msgid "UKH Uptime Monitor: test message from %s. Telegram alerts are working."
+msgstr "UKH Uptime Monitor: pesan uji dari %s. Peringatan Telegram berfungsi."

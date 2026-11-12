@@ -31,4 +31,22 @@ jQuery(document).ready(function($) {
             if (res.success) location.reload();
         });
     });
+
+    // Test Telegram
+    $('#ukhug-test-telegram').on('click', function() {
+        var btn = $(this);
+        btn.prop('disabled', true).text(UKHUG.i18n.telegram_testing);
+        $('#ukhug-telegram-status').text('');
+
+        $.post(UKHUG.ajaxurl, {
+            action: 'ukhug_test_telegram',
+            nonce: UKHUG.nonce
+        }, function(res) {
+            $('#ukhug-telegram-status').text(res.message || (res.success ? UKHUG.i18n.telegram_sent : UKHUG.i18n.telegram_failed));
+            btn.prop('disabled', false).text(UKHUG.i18n.send_test);
+        }).fail(function() {
+            $('#ukhug-telegram-status').text(UKHUG.i18n.telegram_failed);
+            btn.prop('disabled', false).text(UKHUG.i18n.send_test);
+        });
+    });
 });

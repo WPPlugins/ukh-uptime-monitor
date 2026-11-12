@@ -4,11 +4,11 @@ Tags: uptime monitor, downtime alert, website monitoring, email alerts, status p
 Requires at least: 5.8
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Know the moment your WordPress site goes down — free uptime monitoring with instant email alerts, response-time tracking and a public status page.
+Know the moment your WordPress site goes down — free uptime monitoring with instant email and Telegram alerts, response-time tracking and a public status page.
 
 == Description ==
 
@@ -22,6 +22,7 @@ UKH Uptime Monitor checks your WordPress site every 5 minutes, 24/7, and sends y
 
 * **Automatic monitoring** — your site is checked every 5 minutes via WP-Cron
 * **Instant email alerts** — notified when your site goes down, and when it recovers
+* **Telegram alerts** — the same down and recovery alerts sent to your Telegram, with a test button to verify your bot
 * **Uptime dashboard** — uptime stats at a glance for the last 24 hours, 7 days and 30 days
 * **Response time tracking** — see how fast (or slow) your site responds over time
 * **Public status page** — share a live status page with your visitors using the `[ukhug_status]` shortcode
@@ -58,6 +59,10 @@ No. The plugin uses WP-Cron, which runs in the background. Each check is a singl
 = Can I change the check interval? =
 
 The free version checks every 5 minutes. Custom intervals are available in the Pro version.
+
+= Does it support Telegram alerts? =
+
+Yes. Create a bot with @BotFather, paste the bot token and your chat ID in the Telegram Alerts section, and use "Send Test Message" to verify. Down and recovery alerts are then sent to Telegram as well as email.
 
 = Does it work with caching plugins? =
 
@@ -96,6 +101,10 @@ If the plugin saved you from a silent outage, please leave a review on WordPress
 5. Dashboard widget and activity log — quick status from the dashboard and 90 days of check history.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added: Telegram alerts — down and recovery alerts sent to Telegram via your own bot, with a test button in settings.
+* Added: Indonesian translations for all new Telegram strings.
 
 = 1.0.5 =
 * Added: Indonesian (id_ID) translation — admin dashboard, settings, emails, status page and dashboard widget are now fully translatable; the text domain is loaded from the languages folder.

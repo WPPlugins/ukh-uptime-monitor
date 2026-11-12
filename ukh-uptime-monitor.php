@@ -2,8 +2,8 @@
 /**
  * Plugin Name: UKH Uptime Monitor
  * Plugin URI:  https://www.ukhtechnologies.my.id/ukh-uptime-monitor
- * Description: Know the moment your WordPress site goes down — free uptime monitoring with instant email alerts, response-time tracking and a public status page.
- * Version: 1.0.5
+ * Description: Know the moment your WordPress site goes down — free uptime monitoring with instant email and Telegram alerts, response-time tracking and a public status page.
+ * Version: 1.1.0
  * Author: UKH Technologies
  * Author URI: https://www.ukhtechnologies.my.id
  * License: GPLv2 or later
@@ -15,7 +15,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('UKHUG_VERSION', '1.0.5');
+define('UKHUG_VERSION', '1.1.0');
 define('UKHUG_PATH', plugin_dir_path(__FILE__));
 define('UKHUG_URL', plugin_dir_url(__FILE__));
 define('UKHUG_TABLE', 'ukhug_logs');
@@ -40,6 +40,7 @@ class UKHUG_Monitor {
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('wp_ajax_ukhug_check_now', [$this, 'ajax_check_now']);
         add_action('wp_ajax_ukhug_dismiss_alert', [$this, 'ajax_dismiss_alert']);
+        add_action('wp_ajax_ukhug_test_telegram', [$this, 'ajax_test_telegram']);
 
         add_action('ukhug_ping_event', [$this, 'ping_site']);
 
@@ -98,6 +99,9 @@ class UKHUG_Monitor {
         register_setting('ukhug_settings', 'ukhug_alert_email', 'sanitize_email');
         register_setting('ukhug_settings', 'ukhug_site_url', 'esc_url_raw');
         register_setting('ukhug_settings', 'ukhug_show_credit', 'absint');
+        register_setting('ukhug_settings', 'ukhug_telegram_enabled', 'absint');
+        register_setting('ukhug_settings', 'ukhug_telegram_token', 'sanitize_text_field');
+        register_setting('ukhug_settings', 'ukhug_telegram_chat_id', 'sanitize_text_field');
     }
 
     public function admin_menu() {
@@ -126,6 +130,10 @@ class UKHUG_Monitor {
                 'error'          => __('Error occurred', 'ukh-uptime-monitor'),
                 'check_now'      => __('Check Now', 'ukh-uptime-monitor'),
                 'request_failed' => __('Request failed', 'ukh-uptime-monitor'),
+                'telegram_testing' => __('Testing...', 'ukh-uptime-monitor'),
+                'telegram_sent'  => __('Test message sent. Check Telegram.', 'ukh-uptime-monitor'),
+                'telegram_failed' => __('Test failed. Check the bot token and chat ID.', 'ukh-uptime-monitor'),
+                'send_test'      => __('Send Test Message', 'ukh-uptime-monitor'),
             ],
         ]);
     }
@@ -209,6 +217,85 @@ class UKHUG_Monitor {
         }
 
         wp_mail($admin_email, $subject, $body);
+
+        // Telegram alert (same event, shorter message). A Telegram failure
+        // must never block the email alert above.
+        if ($type === 'down') {
+            $tg = "⚠️ " . sprintf(
+                __("Uptime Alert: %s is DOWN\nSite: %s\nDetected at: %s\nError: %s", 'ukh-uptime-monitor'),
+                $blog_name,
+                $site_url,
+                current_time('mysql'),
+                $error_msg ?: __('No response', 'ukh-uptime-monitor')
+            );
+        } else {
+            $tg = "✅ " . sprintf(
+                __("Uptime Alert: %s is back ONLINE\nSite: %s\nRestored at: %s\nDowntime duration: %s", 'ukh-uptime-monitor'),
+                $blog_name,
+                $site_url,
+                current_time('mysql'),
+                $duration
+            );
+        }
+        $this->send_telegram($tg);
+    }
+
+    /**
+     * Send a plain-text message via a Telegram bot.
+     * Returns true only when Telegram answers ok. Never throws.
+     */
+    private function send_telegram($message) {
+        if (!get_option('ukhug_telegram_enabled', 0)) return false;
+        $token = trim((string) get_option('ukhug_telegram_token', ''));
+        $chat_id = trim((string) get_option('ukhug_telegram_chat_id', ''));
+        if ($token === '' || $chat_id === '') return false;
+
+        $response = wp_remote_post(
+            'https://api.telegram.org/bot' . $token . '/sendMessage',
+            [
+                'timeout'   => 15,
+                'sslverify' => true,
+                'body'      => [
+                    'chat_id' => $chat_id,
+                    'text'    => $message,
+                ],
+            ]
+        );
+        if (is_wp_error($response)) return false;
+        $code = (int) wp_remote_retrieve_response_code($response);
+        if ($code !== 200) return false;
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        return is_array($data) && !empty($data['ok']);
+    }
+
+    public function ajax_test_telegram() {
+        check_ajax_referer('ukhug_nonce', 'nonce');
+        if (!current_user_can('manage_options')) wp_die();
+
+        if (!get_option('ukhug_telegram_enabled', 0) ||
+            trim((string) get_option('ukhug_telegram_token', '')) === '' ||
+            trim((string) get_option('ukhug_telegram_chat_id', '')) === '') {
+            wp_send_json([
+                'success' => false,
+                'message' => __('Telegram is not configured. Enable it and fill in the bot token and chat ID first.', 'ukh-uptime-monitor'),
+            ]);
+        }
+
+        $test = sprintf(
+            // translators: %s: site name.
+            __('UKH Uptime Monitor: test message from %s. Telegram alerts are working.', 'ukh-uptime-monitor'),
+            get_bloginfo('name')
+        );
+        if ($this->send_telegram($test)) {
+            wp_send_json([
+                'success' => true,
+                'message' => __('Test message sent. Check Telegram.', 'ukh-uptime-monitor'),
+            ]);
+        }
+        wp_send_json([
+            'success' => false,
+            'message' => __('Test failed. Check the bot token and chat ID.', 'ukh-uptime-monitor'),
+        ]);
     }
 
     private function calc_duration($down_since) {
