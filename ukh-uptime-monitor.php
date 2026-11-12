@@ -2,8 +2,8 @@
 /**
  * Plugin Name: UKH Uptime Monitor
  * Plugin URI:  https://www.ukhtechnologies.my.id/ukh-uptime-monitor
- * Description: Monitor your WordPress site uptime with email alerts when your site goes down. Simple, lightweight, and reliable.
- * Version: 1.0.3
+ * Description: Know the moment your WordPress site goes down — free uptime monitoring with instant email alerts, response-time tracking and a public status page.
+ * Version: 1.0.4
  * Author: UKH Technologies
  * Author URI: https://www.ukhtechnologies.my.id
  * License: GPLv2 or later
@@ -15,7 +15,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('UKHUG_VERSION', '1.0.3');
+define('UKHUG_VERSION', '1.0.4');
 define('UKHUG_PATH', plugin_dir_path(__FILE__));
 define('UKHUG_URL', plugin_dir_url(__FILE__));
 define('UKHUG_TABLE', 'ukhug_logs');

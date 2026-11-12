@@ -1,47 +1,49 @@
 === UKH Uptime Monitor ===
 Contributors: khamami
-Tags: uptime, monitoring, downtime, alert, status
+Tags: uptime monitor, downtime alert, website monitoring, email alerts, status page
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Monitor your WordPress site uptime with email alerts when your site goes down.
+Know the moment your WordPress site goes down — free uptime monitoring with instant email alerts, response-time tracking and a public status page.
 
 == Description ==
 
-**UKH Uptime Monitor** monitors your WordPress site 24/7 and sends you an email alert the moment your site goes down.
+Your website can go down at 3 AM — and you will only find out hours later, when a customer complains.
 
-= Features =
+UKH Uptime Monitor checks your WordPress site every 5 minutes, 24/7, and sends you an email alert the moment it goes down — and another one when it comes back up. No external service, no monthly fee, no account to create. Your data stays in your own WordPress database.
 
-* **Automatic Monitoring** — Checks your site every 5 minutes via WP-Cron
-* **Email Alerts** — Get notified instantly when your site goes down or comes back up
-* **Uptime Dashboard** — See your uptime stats at a glance (24h, 7d, 30d)
-* **Response Time Tracking** — Monitor your site's response time
-* **Public Status Page** — Share a status page with your visitors using `[ukhug_status]`
-* **Dashboard Widget** — Quick status check from your WP dashboard
-* **Activity Log** — Complete history of all checks (kept for 90 days)
-* **Lightweight** — No external dependencies, no bloat
+**Perfect for:** online shops, company websites, blogs, agencies and freelancers who manage client sites.
 
-= How It Works =
+**What you get, free:**
 
-1. Install and activate the plugin
-2. UKH Uptime Monitor starts checking your site every 5 minutes
-3. If your site goes down, you receive an email alert immediately
-4. When your site comes back up, you receive a recovery notification
+* **Automatic monitoring** — your site is checked every 5 minutes via WP-Cron
+* **Instant email alerts** — notified when your site goes down, and when it recovers
+* **Uptime dashboard** — uptime stats at a glance for the last 24 hours, 7 days and 30 days
+* **Response time tracking** — see how fast (or slow) your site responds over time
+* **Public status page** — share a live status page with your visitors using the `[ukhug_status]` shortcode
+* **Dashboard widget** — a quick status check right from your WordPress dashboard
+* **Activity log** — a complete history of every check, kept for 90 days
+* **Lightweight and private** — no external dependencies, no bloat, no data sent to external servers
 
-= Shortcode =
+**How it works:**
 
-Use `[ukhug_status]` on any page to display a public status page.
+1. Install and activate the plugin.
+2. UKH Uptime Monitor starts checking your site every 5 minutes.
+3. If your site goes down, you receive an email alert immediately.
+4. When your site comes back up, you receive a recovery notification.
+
+That is all. No API key, no third-party account, no setup beyond entering your alert email.
 
 == Installation ==
 
-1. Upload the `ukh-uptime-monitor` folder to `/wp-content/plugins/`, or install via the WordPress plugin screen
-2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Go to UKH Uptime Monitor in the admin menu to configure settings
-4. Set your alert email and click "Check Now" to test
+1. Upload the `ukh-uptime-monitor` folder to `/wp-content/plugins/`, or install via the WordPress plugin screen.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Go to UKH Uptime Monitor in the admin menu to configure settings.
+4. Set your alert email and click "Check Now" to test.
 
 == Frequently Asked Questions ==
 
@@ -51,7 +53,7 @@ Every 5 minutes (300 seconds) via WP-Cron.
 
 = Will it slow down my site? =
 
-No. The plugin uses WP-Cron which runs in the background. The check itself is a single HTTP request that takes less than 1 second.
+No. The plugin uses WP-Cron, which runs in the background. Each check is a single HTTP request that takes less than 1 second.
 
 = Can I change the check interval? =
 
@@ -63,7 +65,7 @@ Yes. UKH Uptime Monitor makes HTTP requests like a regular visitor, so it works 
 
 = What happens if my site is down? =
 
-You'll receive an email alert with details about when the outage started and what error was detected. When the site comes back up, you'll receive a recovery notification.
+You will receive an email alert with details about when the outage started and what error was detected. When the site comes back up, you will receive a recovery notification.
 
 = Can I share a status page with my visitors? =
 
@@ -73,7 +75,24 @@ Yes! Use the shortcode `[ukhug_status]` on any page to display a public status p
 
 Yes. All data is stored in your WordPress database. No data is sent to external servers.
 
+= Does it need an external service or an account? =
+
+No. Unlike most uptime services, UKH Uptime Monitor runs entirely inside your own WordPress site. There is nothing to sign up for.
+
+= Where can I get support? =
+
+Use the support forum on WordPress.org. Please include your WordPress version, the plugin version, and what you see on the plugin's dashboard when reporting a problem.
+
+= How can I help improve the plugin? =
+
+If the plugin saved you from a silent outage, please leave a review on WordPress.org — it is the single biggest help for a free plugin, and it helps other site owners find it.
+
 == Changelog ==
+
+= 1.0.4 =
+* Updated: Listing text rewritten for clarity — what the plugin does, who it is for, and that no external service is needed.
+* Updated: Tested up to WordPress 7.1.4.
+* Updated: FAQ expanded (external service, support, reviews).
 
 = 1.0.3 =
 * Fixed: Author/Plugin URI now point to a working URL (www.ukhtechnologies.my.id).
@@ -105,6 +124,9 @@ Yes. All data is stored in your WordPress database. No data is sent to external 
 * 90-day activity log
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Listing-only update: clearer description and expanded FAQ. No code changes — safe to update.
 
 = 1.0.1 =
 Renaming, prefix, and security fixes per WordPress.org Plugin Review Team guidelines.
