@@ -3,7 +3,7 @@
  * Plugin Name: UKH Uptime Monitor
  * Plugin URI:  https://www.ukhtechnologies.my.id/ukh-uptime-monitor
  * Description: Know the moment your WordPress site goes down — free uptime monitoring with instant email and Telegram alerts, response-time tracking and a public status page.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: UKH Technologies
  * Author URI: https://www.ukhtechnologies.my.id
  * License: GPLv2 or later
@@ -15,7 +15,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('UKHUG_VERSION', '1.1.0');
+define('UKHUG_VERSION', '1.2.0');
 define('UKHUG_PATH', plugin_dir_path(__FILE__));
 define('UKHUG_URL', plugin_dir_url(__FILE__));
 define('UKHUG_TABLE', 'ukhug_logs');
@@ -41,6 +41,10 @@ class UKHUG_Monitor {
         add_action('wp_ajax_ukhug_check_now', [$this, 'ajax_check_now']);
         add_action('wp_ajax_ukhug_dismiss_alert', [$this, 'ajax_dismiss_alert']);
         add_action('wp_ajax_ukhug_test_telegram', [$this, 'ajax_test_telegram']);
+        add_action('wp_ajax_ukhug_activate_license', [$this, 'ajax_activate_license']);
+        add_action('wp_ajax_ukhug_deactivate_license', [$this, 'ajax_deactivate_license']);
+        add_action('wp_ajax_ukhug_php2shell_check', [$this, 'ajax_php2shell_check']);
+        add_action('update_option_ukhug_check_interval', [$this, 'reschedule_ping'], 10, 2);
 
         add_action('ukhug_ping_event', [$this, 'ping_site']);
 
@@ -52,6 +56,7 @@ class UKHUG_Monitor {
     }
 
     public function load_textdomain() {
+        // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The bundled languages/*.mo (e.g. id_ID, translated by us) is the only Indonesian translation; translate.wordpress.org has none yet, so this call stays until GlotPress is populated.
         load_plugin_textdomain('ukh-uptime-monitor', false, dirname(plugin_basename(__FILE__)) . '/languages/');
     }
 
@@ -76,7 +81,11 @@ class UKHUG_Monitor {
         dbDelta($sql);
 
         if (!wp_next_scheduled('ukhug_ping_event')) {
-            wp_schedule_event(time(), 'ukhug_five_minutes', 'ukhug_ping_event');
+            wp_schedule_event(time(), $this->ping_schedule_name(), 'ukhug_ping_event');
+        }
+
+        if (false === get_option('ukhug_check_interval')) {
+            update_option('ukhug_check_interval', '300');
         }
 
         if (false === get_option('ukhug_alert_email')) {
@@ -95,13 +104,177 @@ class UKHUG_Monitor {
         wp_clear_scheduled_hook('ukhug_ping_event');
     }
 
+    /**
+     * Cron schedule name for the ping event, from the check-interval option.
+     * 60 seconds is a Pro feature; anything else falls back to 5 minutes.
+     */
+    private function ping_schedule_name() {
+        if ($this->is_pro() && get_option('ukhug_check_interval', '300') === '60') {
+            return 'ukhug_one_minute';
+        }
+        return 'ukhug_five_minutes';
+    }
+
+    /**
+     * Re-schedule the ping event when the check interval changes.
+     */
+    public function reschedule_ping($old_value, $new_value) {
+        wp_clear_scheduled_hook('ukhug_ping_event');
+        wp_schedule_event(time(), $this->ping_schedule_name(), 'ukhug_ping_event');
+    }
+
     public function register_settings() {
         register_setting('ukhug_settings', 'ukhug_alert_email', 'sanitize_email');
         register_setting('ukhug_settings', 'ukhug_site_url', 'esc_url_raw');
         register_setting('ukhug_settings', 'ukhug_show_credit', 'absint');
+        register_setting('ukhug_settings', 'ukhug_check_interval', [$this, 'sanitize_check_interval']);
         register_setting('ukhug_settings', 'ukhug_telegram_enabled', 'absint');
         register_setting('ukhug_settings', 'ukhug_telegram_token', 'sanitize_text_field');
         register_setting('ukhug_settings', 'ukhug_telegram_chat_id', 'sanitize_text_field');
+    }
+
+    /**
+     * Only '300' (free) or '60' (Pro) are accepted. A 1-minute interval
+     * without an active Pro license silently falls back to 5 minutes.
+     */
+    public function sanitize_check_interval($value) {
+        if ($value === '60' && $this->is_pro()) {
+            return '60';
+        }
+        return '300';
+    }
+
+    // ---- Pro license -------------------------------------------------
+
+    /**
+     * Pro is active when a well-formed license key is stored, its status
+     * is 'active', and it has not expired. Keys are verified against the
+     * license server on activation (and re-checked weekly); if the server
+     * cannot be reached at activation time, a well-formed key is accepted
+     * provisionally and verified automatically later.
+     */
+    public function is_pro() {
+        $key = trim((string) get_option('ukhug_pro_license_key', ''));
+        if ($key === '' || !$this->is_valid_license_format($key)
+            || get_option('ukhug_pro_license_status', '') !== 'active') {
+            return false;
+        }
+        $expires = get_option('ukhug_pro_license_expires', '');
+        if ($expires !== '' && $expires < current_time('Y-m-d')) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Key format: UKH-PRO-XXXX-XXXX-XXXX (4 groups of 4 A-Z / 0-9).
+     */
+    public function is_valid_license_format($key) {
+        return (bool) preg_match('/^UKH-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/', strtoupper(trim($key)));
+    }
+
+    public function ajax_activate_license() {
+        check_ajax_referer('ukhug_nonce', 'nonce');
+        if (!current_user_can('manage_options')) wp_die();
+
+        $key = isset($_POST['license_key']) ? strtoupper(sanitize_text_field(wp_unslash($_POST['license_key']))) : '';
+        if (!$this->is_valid_license_format($key)) {
+            wp_send_json([
+                'success' => false,
+                'message' => __('Invalid license key format. A Pro key looks like UKH-PRO-XXXX-XXXX-XXXX.', 'ukh-uptime-monitor'),
+            ]);
+        }
+        $verify = $this->remote_verify_license($key);
+        if ($verify['status'] === 'invalid') {
+            wp_send_json([
+                'success' => false,
+                'message' => __('This license key is not valid. Check the key or contact support.', 'ukh-uptime-monitor'),
+            ]);
+        }
+        update_option('ukhug_pro_license_key', $key);
+        update_option('ukhug_pro_license_status', 'active');
+        if ($verify['status'] === 'valid' && !empty($verify['expires'])) {
+            update_option('ukhug_pro_license_expires', $verify['expires']);
+            update_option('ukhug_pro_last_verify', current_time('mysql'));
+            $message = __('Pro activated. 1-minute checks and the PHP2Shell check are now unlocked.', 'ukh-uptime-monitor');
+        } else {
+            // License server unreachable: accept the well-formed key now,
+            // re-verify automatically on the next admin page load.
+            delete_option('ukhug_pro_license_expires');
+            set_transient('ukhug_pro_reverify', 1, DAY_IN_SECONDS);
+            $message = __('Pro activated, but the license server could not be reached. The key will be verified automatically.', 'ukh-uptime-monitor');
+        }
+        wp_send_json([
+            'success' => true,
+            'message' => $message,
+        ]);
+    }
+
+    /**
+     * Verify a license key against the license server
+     * (https://www.ukhtechnologies.my.id/api/license-verify).
+     * Returns ['status' => 'valid'|'invalid'|'unknown', 'expires' => 'YYYY-MM-DD'|null].
+     * 'unknown' means the server could not be reached — never throws.
+     */
+    public function remote_verify_license($key) {
+        $response = wp_remote_post('https://www.ukhtechnologies.my.id/api/license-verify/', [
+            'timeout'   => 10,
+            'sslverify' => true,
+            'body'      => ['license_key' => $key],
+        ]);
+        if (is_wp_error($response)) return ['status' => 'unknown', 'expires' => null];
+        if ((int) wp_remote_retrieve_response_code($response) !== 200) return ['status' => 'unknown', 'expires' => null];
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (!is_array($data) || !isset($data['valid'])) return ['status' => 'unknown', 'expires' => null];
+        if (empty($data['valid'])) return ['status' => 'invalid', 'expires' => null];
+        return ['status' => 'valid', 'expires' => isset($data['expires']) ? sanitize_text_field($data['expires']) : null];
+    }
+
+    /**
+     * Re-verify the stored key when a previous activation could not reach
+     * the license server, or when the last check is over 7 days old.
+     * A key the server calls invalid is deactivated silently.
+     */
+    public function maybe_reverify_license() {
+        $key = trim((string) get_option('ukhug_pro_license_key', ''));
+        if ($key === '' || get_option('ukhug_pro_license_status', '') !== 'active') return;
+        $needs_check = (bool) get_transient('ukhug_pro_reverify');
+        $last = get_option('ukhug_pro_last_verify', '');
+        if (!$needs_check && $last !== '' && (time() - strtotime($last)) < 7 * DAY_IN_SECONDS) return;
+        $verify = $this->remote_verify_license($key);
+        if ($verify['status'] === 'invalid') {
+            delete_option('ukhug_pro_license_key');
+            delete_option('ukhug_pro_license_status');
+            delete_option('ukhug_pro_license_expires');
+            delete_option('ukhug_pro_last_verify');
+            delete_transient('ukhug_pro_reverify');
+            return;
+        }
+        if ($verify['status'] === 'valid') {
+            if (!empty($verify['expires'])) update_option('ukhug_pro_license_expires', $verify['expires']);
+            update_option('ukhug_pro_last_verify', current_time('mysql'));
+            delete_transient('ukhug_pro_reverify');
+        }
+        // 'unknown': leave everything as-is; the retry stays scheduled.
+    }
+
+    public function ajax_deactivate_license() {
+        check_ajax_referer('ukhug_nonce', 'nonce');
+        if (!current_user_can('manage_options')) wp_die();
+
+        delete_option('ukhug_pro_license_key');
+        delete_option('ukhug_pro_license_status');
+        delete_option('ukhug_pro_license_expires');
+        delete_option('ukhug_pro_last_verify');
+        delete_transient('ukhug_pro_reverify');
+        // Back to the free 5-minute interval.
+        if (get_option('ukhug_check_interval', '300') === '60') {
+            update_option('ukhug_check_interval', '300');
+        }
+        wp_send_json([
+            'success' => true,
+            'message' => __('Pro deactivated. The site is back on the free 5-minute checks.', 'ukh-uptime-monitor'),
+        ]);
     }
 
     public function admin_menu() {
@@ -111,7 +284,7 @@ class UKHUG_Monitor {
             'manage_options',
             'ukh-uptime-monitor',
             [$this, 'admin_page'],
-            'dashicons-shield-alt2',
+            'dashicons-shield-alt',
             30
         );
     }
@@ -134,6 +307,12 @@ class UKHUG_Monitor {
                 'telegram_sent'  => __('Test message sent. Check Telegram.', 'ukh-uptime-monitor'),
                 'telegram_failed' => __('Test failed. Check the bot token and chat ID.', 'ukh-uptime-monitor'),
                 'send_test'      => __('Send Test Message', 'ukh-uptime-monitor'),
+                'license_activating' => __('Activating...', 'ukh-uptime-monitor'),
+                'license_deactivating' => __('Deactivating...', 'ukh-uptime-monitor'),
+                'activate'       => __('Activate', 'ukh-uptime-monitor'),
+                'deactivate'     => __('Deactivate', 'ukh-uptime-monitor'),
+                'php2shell_scanning' => __('Scanning...', 'ukh-uptime-monitor'),
+                'php2shell_run'  => __('Run PHP2Shell Check', 'ukh-uptime-monitor'),
             ],
         ]);
     }
@@ -178,6 +357,7 @@ class UKHUG_Monitor {
         global $wpdb;
         $table = $wpdb->prefix . UKHUG_TABLE;
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- $wpdb->insert() is the proper API for our custom table; no higher-level WP API exists for it.
         $wpdb->insert($table, [
             'check_time'    => current_time('mysql'),
             'status_code'   => $status_code,
@@ -192,9 +372,19 @@ class UKHUG_Monitor {
         $blog_name = get_bloginfo('name');
 
         if ($type === 'down') {
+            /* translators: %s: site name. */
             $subject = sprintf(__('[DOWN] %s is offline!', 'ukh-uptime-monitor'), $blog_name);
             $body = "⚠️ " . sprintf(
-                __("Uptime Alert: %s is DOWN\n\nSite: %s\nDetected at: %s\nError: %s\nResponse time: %sms\n\nPlease check your site immediately.\nDashboard: %s", 'ukh-uptime-monitor'),
+                /* translators: 1: site name. 2: monitored site URL. 3: detection date and time. 4: error message. 5: response time in milliseconds. 6: plugin dashboard URL. */
+                __('Uptime Alert: %1$s is DOWN
+
+Site: %2$s
+Detected at: %3$s
+Error: %4$s
+Response time: %5$sms
+
+Please check your site immediately.
+Dashboard: %6$s', 'ukh-uptime-monitor'),
                 $blog_name,
                 $site_url,
                 current_time('mysql'),
@@ -204,9 +394,18 @@ class UKHUG_Monitor {
             );
         } else {
             $duration = $down_since ? $this->calc_duration($down_since) : __('unknown', 'ukh-uptime-monitor');
+            /* translators: %s: site name. */
             $subject = sprintf(__('[UP] %s is back online', 'ukh-uptime-monitor'), $blog_name);
             $body = "✅ " . sprintf(
-                __("Uptime Alert: %s is back ONLINE\n\nSite: %s\nRestored at: %s\nDowntime duration: %s\nResponse time: %sms\n\nDashboard: %s", 'ukh-uptime-monitor'),
+                /* translators: 1: site name. 2: monitored site URL. 3: restoration date and time. 4: downtime duration. 5: response time in milliseconds. 6: plugin dashboard URL. */
+                __('Uptime Alert: %1$s is back ONLINE
+
+Site: %2$s
+Restored at: %3$s
+Downtime duration: %4$s
+Response time: %5$sms
+
+Dashboard: %6$s', 'ukh-uptime-monitor'),
                 $blog_name,
                 $site_url,
                 current_time('mysql'),
@@ -222,7 +421,11 @@ class UKHUG_Monitor {
         // must never block the email alert above.
         if ($type === 'down') {
             $tg = "⚠️ " . sprintf(
-                __("Uptime Alert: %s is DOWN\nSite: %s\nDetected at: %s\nError: %s", 'ukh-uptime-monitor'),
+                /* translators: 1: site name. 2: monitored site URL. 3: detection date and time. 4: error message. */
+                __('Uptime Alert: %1$s is DOWN
+Site: %2$s
+Detected at: %3$s
+Error: %4$s', 'ukh-uptime-monitor'),
                 $blog_name,
                 $site_url,
                 current_time('mysql'),
@@ -230,7 +433,11 @@ class UKHUG_Monitor {
             );
         } else {
             $tg = "✅ " . sprintf(
-                __("Uptime Alert: %s is back ONLINE\nSite: %s\nRestored at: %s\nDowntime duration: %s", 'ukh-uptime-monitor'),
+                /* translators: 1: site name. 2: monitored site URL. 3: restoration date and time. 4: downtime duration. */
+                __('Uptime Alert: %1$s is back ONLINE
+Site: %2$s
+Restored at: %3$s
+Downtime duration: %4$s', 'ukh-uptime-monitor'),
                 $blog_name,
                 $site_url,
                 current_time('mysql'),
@@ -298,26 +505,144 @@ class UKHUG_Monitor {
         ]);
     }
 
+    // ---- PHP2Shell check (Pro) -----------------------------------------
+
+    /**
+     * First fixed release per PHP branch for PHP2Shell
+     * (CVE-2026-109618 and CVE-2026-109619 — critical PHP multipart
+     * parser bugs, CVSS 9.2, disclosed 2026-10-21). Branches 8.1 and
+     * older are end-of-life: vulnerable with no official fix.
+     */
+    private function php2shell_fixed_versions() {
+        return [
+            '8.2' => '8.2.35',
+            '8.3' => '8.3.36',
+            '8.4' => '8.4.27',
+            '8.5' => '8.5.12',
+            // PHP 8.6.0 (GA 2026-11-19) ships with the fix — RC4 already
+            // carried it. Without this row, 8.6.x would report UNKNOWN.
+            '8.6' => '8.6.0',
+        ];
+    }
+
+    /**
+     * Version-based PHP2Shell verdict for this site's PHP runtime.
+     * Deliberately detection-only: it compares the running PHP version
+     * against the fixed releases. It never sends exploit probes (the
+     * published behavioral probes can crash PHP workers) and it cannot
+     * tell whether an attack already happened — only whether this PHP
+     * build is in a vulnerable range.
+     */
+    public function get_php2shell_status() {
+        $version = PHP_VERSION;
+        $parts = explode('.', $version);
+        $branch = $parts[0] . '.' . (isset($parts[1]) ? $parts[1] : '0');
+        $fixed = $this->php2shell_fixed_versions();
+
+        $result = [
+            'php_version' => $version,
+            'branch'      => $branch,
+            'sapi'        => php_sapi_name(),
+            'expose_php'  => ini_get('expose_php') ? '1' : '0',
+            'verdict'     => 'unknown',
+            'fixed_in'    => '',
+            'eol'         => false,
+            'checked_at'  => current_time('mysql'),
+        ];
+
+        if (isset($fixed[$branch])) {
+            $result['fixed_in'] = $fixed[$branch];
+            $result['verdict'] = version_compare($version, $fixed[$branch], '>=') ? 'patched' : 'vulnerable';
+        } elseif (version_compare($branch, '8.2', '<')) {
+            // PHP 8.1 and older: end-of-life, no official fix exists.
+            $result['verdict'] = 'vulnerable';
+            $result['eol'] = true;
+        }
+        // Newer branch than we know fixed releases for: verdict stays unknown.
+        return $result;
+    }
+
+    public function php2shell_recommendation($status) {
+        if ($status['verdict'] === 'patched') {
+            return __('Your PHP version includes the fix for PHP2Shell. Keep PHP updated — new security releases come out regularly.', 'ukh-uptime-monitor');
+        }
+        if ($status['verdict'] === 'vulnerable' && $status['eol']) {
+            return __('Your PHP branch is end-of-life and has no official fix. Upgrade to a supported PHP branch (8.2 or newer) and update to its fixed release as soon as possible.', 'ukh-uptime-monitor');
+        }
+        if ($status['verdict'] === 'vulnerable') {
+            return sprintf(
+                // translators: %s: first fixed PHP version on this branch.
+                __('Update PHP to %s or newer on this branch. Ask your host to upgrade PHP, or pick a newer PHP version in your hosting panel.', 'ukh-uptime-monitor'),
+                $status['fixed_in']
+            );
+        }
+        return __('No fixed release is known yet for this PHP branch. Check php.net for the latest security release for your branch.', 'ukh-uptime-monitor');
+    }
+
+    public function ajax_php2shell_check() {
+        check_ajax_referer('ukhug_nonce', 'nonce');
+        if (!current_user_can('manage_options')) wp_die();
+
+        if (!$this->is_pro()) {
+            wp_send_json([
+                'success' => false,
+                'message' => __('The PHP2Shell check is a Pro feature. Activate a Pro license to unlock it.', 'ukh-uptime-monitor'),
+            ]);
+        }
+
+        $status = $this->get_php2shell_status();
+        update_option('ukhug_php2shell_last', $status);
+
+        $verdict_label = [
+            'vulnerable' => __('VULNERABLE', 'ukh-uptime-monitor'),
+            'patched'    => __('PATCHED', 'ukh-uptime-monitor'),
+            'unknown'    => __('UNKNOWN', 'ukh-uptime-monitor'),
+        ];
+        $status['verdict_label'] = $verdict_label[$status['verdict']];
+        $status['recommendation'] = $this->php2shell_recommendation($status);
+
+        wp_send_json([
+            'success' => true,
+            'message' => sprintf(
+                // translators: 1: verdict label, 2: PHP version.
+                __('PHP2Shell check complete: %1$s (PHP %2$s).', 'ukh-uptime-monitor'),
+                $status['verdict_label'],
+                $status['php_version']
+            ),
+            'status' => $status,
+        ]);
+    }
+
     private function calc_duration($down_since) {
         $then = strtotime($down_since);
         $now = time();
         $diff = $now - $then;
 
-        if ($diff < 60) return sprintf(_n('%d second', '%d seconds', $diff, 'ukh-uptime-monitor'), $diff);
+        if ($diff < 60) {
+            /* translators: %d: number of seconds. */
+            return sprintf(_n('%d second', '%d seconds', $diff, 'ukh-uptime-monitor'), $diff);
+        }
         if ($diff < 3600) {
             $m = floor($diff / 60);
+            /* translators: %d: number of minutes. */
             return sprintf(_n('%d minute', '%d minutes', $m, 'ukh-uptime-monitor'), $m);
         }
         if ($diff < 86400) {
             $h = floor($diff / 3600);
             $m = floor(($diff % 3600) / 60);
-            return sprintf(_n('%d hour', '%d hours', $h, 'ukh-uptime-monitor'), $h) . ' ' .
-                   sprintf(_n('%d minute', '%d minutes', $m, 'ukh-uptime-monitor'), $m);
+            /* translators: %d: number of hours. */
+            $hours = sprintf(_n('%d hour', '%d hours', $h, 'ukh-uptime-monitor'), $h);
+            /* translators: %d: number of minutes. */
+            $mins = sprintf(_n('%d minute', '%d minutes', $m, 'ukh-uptime-monitor'), $m);
+            return $hours . ' ' . $mins;
         }
         $d = floor($diff / 86400);
         $h = floor(($diff % 86400) / 3600);
-        return sprintf(_n('%d day', '%d days', $d, 'ukh-uptime-monitor'), $d) . ' ' .
-               sprintf(_n('%d hour', '%d hours', $h, 'ukh-uptime-monitor'), $h);
+        /* translators: %d: number of days. */
+        $days = sprintf(_n('%d day', '%d days', $d, 'ukh-uptime-monitor'), $d);
+        /* translators: %d: number of hours. */
+        $hours = sprintf(_n('%d hour', '%d hours', $h, 'ukh-uptime-monitor'), $h);
+        return $days . ' ' . $hours;
     }
 
     public function admin_page() {
@@ -329,21 +654,21 @@ class UKHUG_Monitor {
         $site_url = get_option('ukhug_site_url', home_url());
 
         $stats = [];
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->prefix . UKHUG_TABLE (trusted internal value); day intervals are hardcoded literals.
         $total_24h = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$table` WHERE check_time >= DATE_SUB(NOW(), INTERVAL 1 DAY)");
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->prefix . UKHUG_TABLE (trusted internal value); day intervals are hardcoded literals.
         $up_24h = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$table` WHERE check_time >= DATE_SUB(NOW(), INTERVAL 1 DAY) AND is_up = 1");
         $stats['24h'] = $total_24h > 0 ? round(($up_24h / $total_24h) * 100, 2) : 100;
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->prefix . UKHUG_TABLE (trusted internal value); day intervals are hardcoded literals.
         $total_7d = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$table` WHERE check_time >= DATE_SUB(NOW(), INTERVAL 7 DAY)");
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->prefix . UKHUG_TABLE (trusted internal value); day intervals are hardcoded literals.
         $up_7d = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$table` WHERE check_time >= DATE_SUB(NOW(), INTERVAL 7 DAY) AND is_up = 1");
         $stats['7d'] = $total_7d > 0 ? round(($up_7d / $total_7d) * 100, 2) : 100;
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->prefix . UKHUG_TABLE (trusted internal value); day intervals are hardcoded literals.
         $total_30d = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$table` WHERE check_time >= DATE_SUB(NOW(), INTERVAL 30 DAY)");
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->prefix . UKHUG_TABLE (trusted internal value); day intervals are hardcoded literals.
         $up_30d = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$table` WHERE check_time >= DATE_SUB(NOW(), INTERVAL 30 DAY) AND is_up = 1");
         $stats['30d'] = $total_30d > 0 ? round(($up_30d / $total_30d) * 100, 2) : 100;
 
@@ -359,6 +684,10 @@ class UKHUG_Monitor {
 
         // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
         $last = $wpdb->get_row("SELECT * FROM $table ORDER BY check_time DESC LIMIT 1");
+
+        $this->maybe_reverify_license();
+        $is_pro = $this->is_pro();
+        $php2shell_last = get_option('ukhug_php2shell_last', false);
 
         include UKHUG_PATH . 'templates/admin-page.php';
     }
@@ -440,12 +769,18 @@ class UKHUG_Monitor {
     }
 }
 
-// Custom cron interval (5 minutes) — prefixed to avoid collisions.
+// Custom cron intervals — prefixed to avoid collisions.
 add_filter('cron_schedules', function($schedules) {
     if (!isset($schedules['ukhug_five_minutes'])) {
         $schedules['ukhug_five_minutes'] = [
             'interval' => 300,
             'display'  => __('Every 5 Minutes', 'ukh-uptime-monitor'),
+        ];
+    }
+    if (!isset($schedules['ukhug_one_minute'])) {
+        $schedules['ukhug_one_minute'] = [
+            'interval' => 60,
+            'display'  => __('Every Minute', 'ukh-uptime-monitor'),
         ];
     }
     return $schedules;

@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UKH Uptime Monitor 1.1.0\n"
+"Project-Id-Version: UKH Uptime Monitor 1.2.0\n"
 "Report-Msgid-Bugs-To: https://www.ukhtechnologies.my.id/ukh-uptime-monitor\n"
-"POT-Creation-Date: 2026-11-12 20:45+0700\n"
-"PO-Revision-Date: 2026-11-12 20:45+0700\n"
+"POT-Creation-Date: 2026-11-23 09:35+0700\n"
+"PO-Revision-Date: 2026-11-23 09:35+0700\n"
 "Last-Translator: UKH Technologies <ukhtechnologies@gmail.com>\n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
@@ -36,7 +36,7 @@ msgstr ""
 msgid "[DOWN] %s is offline!"
 msgstr ""
 
-msgid "Uptime Alert: %s is DOWN\n\nSite: %s\nDetected at: %s\nError: %s\nResponse time: %sms\n\nPlease check your site immediately.\nDashboard: %s"
+msgid "Uptime Alert: %1$s is DOWN\n\nSite: %2$s\nDetected at: %3$s\nError: %4$s\nResponse time: %5$sms\n\nPlease check your site immediately.\nDashboard: %6$s"
 msgstr ""
 
 msgid "No response"
@@ -45,7 +45,7 @@ msgstr ""
 msgid "[UP] %s is back online"
 msgstr ""
 
-msgid "Uptime Alert: %s is back ONLINE\n\nSite: %s\nRestored at: %s\nDowntime duration: %s\nResponse time: %sms\n\nDashboard: %s"
+msgid "Uptime Alert: %1$s is back ONLINE\n\nSite: %2$s\nRestored at: %3$s\nDowntime duration: %4$s\nResponse time: %5$sms\n\nDashboard: %6$s"
 msgstr ""
 
 msgid "unknown"
@@ -86,7 +86,7 @@ msgstr ""
 msgid "Your site is UP and running."
 msgstr ""
 
-msgid "Last check: %s — %sms"
+msgid "Last check: %1$s — %2$sms"
 msgstr ""
 
 msgid "24 Hours"
@@ -233,14 +233,137 @@ msgstr ""
 msgid "Test failed. Check the bot token and chat ID."
 msgstr ""
 
-msgid "Uptime Alert: %s is DOWN\nSite: %s\nDetected at: %s\nError: %s"
+msgid "Uptime Alert: %1$s is DOWN\nSite: %2$s\nDetected at: %3$s\nError: %4$s"
 msgstr ""
 
-msgid "Uptime Alert: %s is back ONLINE\nSite: %s\nRestored at: %s\nDowntime duration: %s"
+msgid "Uptime Alert: %1$s is back ONLINE\nSite: %2$s\nRestored at: %3$s\nDowntime duration: %4$s"
 msgstr ""
 
 msgid "Telegram is not configured. Enable it and fill in the bot token and chat ID first."
 msgstr ""
 
 msgid "UKH Uptime Monitor: test message from %s. Telegram alerts are working."
+msgstr ""
+
+msgid "Every Minute"
+msgstr ""
+
+msgid "Check Interval"
+msgstr ""
+
+msgid "Every 5 minutes (free)"
+msgstr ""
+
+msgid "Every 1 minute (Pro)"
+msgstr ""
+
+msgid "How often the site is checked. 1-minute checks need an active Pro license — and a real server cron for true 1-minute timing, since WP-Cron only runs when the site gets visits."
+msgstr ""
+
+msgid "UKH Uptime Monitor Pro"
+msgstr ""
+
+msgid "Pro is active. 1-minute checks and the PHP2Shell check are unlocked."
+msgstr ""
+
+msgid "Pro unlocks 1-minute checks, the PHP2Shell security check, and multi-site monitoring (coming soon)."
+msgstr ""
+
+msgid "Get Pro — $19/year"
+msgstr ""
+
+msgid "License Key"
+msgstr ""
+
+msgid "Enter the license key you received after buying Pro, then click Activate."
+msgstr ""
+
+msgid "Invalid license key format. A Pro key looks like UKH-PRO-XXXX-XXXX-XXXX."
+msgstr ""
+
+msgid "Pro activated. 1-minute checks and the PHP2Shell check are now unlocked."
+msgstr ""
+
+msgid "Pro deactivated. The site is back on the free 5-minute checks."
+msgstr ""
+
+msgid "Activating..."
+msgstr ""
+
+msgid "Deactivating..."
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "PHP2Shell Check (Pro)"
+msgstr ""
+
+msgid "PHP2Shell (CVE-2026-109618 and CVE-2026-109619) are critical bugs in PHP that let an attacker take over a website with a single web request. This check compares your PHP version against the fixed releases."
+msgstr ""
+
+msgid "The PHP2Shell check is a Pro feature."
+msgstr ""
+
+msgid "Activate a Pro license above to unlock it."
+msgstr ""
+
+msgid "The PHP2Shell check is a Pro feature. Activate a Pro license to unlock it."
+msgstr ""
+
+msgid "Run PHP2Shell Check"
+msgstr ""
+
+msgid "Scanning..."
+msgstr ""
+
+msgid "PHP Version"
+msgstr ""
+
+msgid "Verdict"
+msgstr ""
+
+msgid "VULNERABLE"
+msgstr ""
+
+msgid "PATCHED"
+msgstr ""
+
+msgid "UNKNOWN"
+msgstr ""
+
+msgid "Fixed in"
+msgstr ""
+
+msgid "Checked at"
+msgstr ""
+
+msgid "Recommendation"
+msgstr ""
+
+msgid "Your PHP version includes the fix for PHP2Shell. Keep PHP updated — new security releases come out regularly."
+msgstr ""
+
+msgid "Your PHP branch is end-of-life and has no official fix. Upgrade to a supported PHP branch (8.2 or newer) and update to its fixed release as soon as possible."
+msgstr ""
+
+msgid "Update PHP to %s or newer on this branch. Ask your host to upgrade PHP, or pick a newer PHP version in your hosting panel."
+msgstr ""
+
+msgid "No fixed release is known yet for this PHP branch. Check php.net for the latest security release for your branch."
+msgstr ""
+
+msgid "PHP2Shell check complete: %1$s (PHP %2$s)."
+msgstr ""
+
+msgid "Pro activated, but the license server could not be reached. The key will be verified automatically."
+msgstr ""
+
+msgid "This license key is not valid. Check the key or contact support."
+msgstr ""
+
+msgid "Version-based check only: it tells you whether this PHP build is in a vulnerable range. It never sends exploit probes, and it cannot tell whether an attack already happened — check your server access logs if you suspect one."
 msgstr ""

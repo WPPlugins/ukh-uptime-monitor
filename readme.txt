@@ -2,13 +2,13 @@
 Contributors: khamami
 Tags: uptime monitor, downtime alert, website monitoring, email alerts, status page
 Requires at least: 5.8
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Know the moment your WordPress site goes down — free uptime monitoring with instant email and Telegram alerts, response-time tracking and a public status page.
+Know the moment your site goes down — free uptime monitoring with email and Telegram alerts, response-time tracking and a public status page.
 
 == Description ==
 
@@ -29,6 +29,14 @@ UKH Uptime Monitor checks your WordPress site every 5 minutes, 24/7, and sends y
 * **Dashboard widget** — a quick status check right from your WordPress dashboard
 * **Activity log** — a complete history of every check, kept for 90 days
 * **Lightweight and private** — no external dependencies, no bloat, no data sent to external servers
+
+**Pro — $19/year:**
+
+* **1-minute checks** — detect outages in 60 seconds instead of 5 minutes
+* **PHP2Shell check** — find out whether your PHP version is vulnerable to the critical PHP2Shell bugs (CVE-2026-109618 and CVE-2026-109619), and what to do about it
+* **Multi-site monitoring** — coming soon
+
+Buy Pro at https://www.ukhtechnologies.my.id/ukh-uptime-monitor/ and activate it with your license key in the plugin settings.
 
 **How it works:**
 
@@ -58,7 +66,19 @@ No. The plugin uses WP-Cron, which runs in the background. Each check is a singl
 
 = Can I change the check interval? =
 
-The free version checks every 5 minutes. Custom intervals are available in the Pro version.
+The free version checks every 5 minutes. After activating Pro, you can switch to 1-minute checks in Settings.
+
+= Does the 1-minute check really run every minute? =
+
+It runs on WP-Cron, which only triggers when your site gets visits — on a quiet site the real gap can be longer than 1 minute. For true 1-minute timing, set a real server cron that calls `wp-cron.php` every minute and disable the built-in WP-Cron loop. The same applies to the free 5-minute checks.
+
+= What is Pro, and how do I activate it? =
+
+Pro unlocks 1-minute checks, the PHP2Shell security check, and multi-site monitoring (coming soon). It costs $19/year. Buy it at https://www.ukhtechnologies.my.id/ukh-uptime-monitor/ — checkout is automatic via Midtrans (QRIS, bank transfer, e-wallet or card) and your license key appears right after payment, plus it is emailed to you. Then paste the key in the "UKH Uptime Monitor Pro" section of the plugin settings and click Activate. The plugin verifies the key with the license server; if the server cannot be reached it is accepted provisionally and verified automatically later.
+
+= What is the PHP2Shell check? =
+
+PHP2Shell (CVE-2026-109618 and CVE-2026-109619) are critical bugs in PHP's multipart parser that let an attacker take over a website with a single web request. The check compares your site's PHP version against the fixed releases — 8.2.35, 8.3.36, 8.4.27 and 8.5.12 — and reports VULNERABLE, PATCHED or UNKNOWN, with upgrade advice. PHP 8.1 and older are end-of-life and have no official fix. The check is version-based only: it never sends exploit probes, and it cannot tell whether an attack already happened. It is a Pro feature.
 
 = Does it support Telegram alerts? =
 
@@ -99,8 +119,16 @@ If the plugin saved you from a silent outage, please leave a review on WordPress
 3. Email alert — the downtime alert you receive the moment your site goes down.
 4. Public status page — the `[ukhug_status]` status page your visitors see.
 5. Dashboard widget and activity log — quick status from the dashboard and 90 days of check history.
+6. Pro and PHP2Shell check — license activation and the PHP2Shell verdict for your PHP version.
 
 == Changelog ==
+
+= 1.2.0 =
+* Added: Pro version — activate with a license key (UKH-PRO-XXXX-XXXX-XXXX) in the plugin settings.
+* Added: 1-minute check interval (Pro) — select it in Settings after activating Pro.
+* Added: PHP2Shell check (Pro) — version-based check for CVE-2026-109618 and CVE-2026-109619; reports VULNERABLE, PATCHED or UNKNOWN for your PHP version, with the fixed release and upgrade advice.
+* Added: Indonesian translations for all new Pro and PHP2Shell strings.
+* Fixed: admin menu icon (dashicons-shield-alt — the old shield-alt2 icon does not exist, the menu showed blank), Plugin Check i18n findings (translators comments and ordered placeholders) and database findings (prepared-SQL ignores for the trusted table name); Tested up to WordPress 7.2.
 
 = 1.1.0 =
 * Added: Telegram alerts — down and recovery alerts sent to Telegram via your own bot, with a test button in settings.
@@ -144,6 +172,9 @@ If the plugin saved you from a silent outage, please leave a review on WordPress
 * 90-day activity log
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+New: Pro license activation, 1-minute checks and the PHP2Shell security check. Free features unchanged — safe to update.
 
 = 1.0.4 =
 Listing-only update: clearer description and expanded FAQ. No code changes — safe to update.

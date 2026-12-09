@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UKH Uptime Monitor 1.1.0\n"
+"Project-Id-Version: UKH Uptime Monitor 1.2.0\n"
 "Report-Msgid-Bugs-To: https://www.ukhtechnologies.my.id/ukh-uptime-monitor\n"
-"POT-Creation-Date: 2026-11-12 20:45+0700\n"
-"PO-Revision-Date: 2026-11-12 20:45+0700\n"
+"POT-Creation-Date: 2026-11-23 09:35+0700\n"
+"PO-Revision-Date: 2026-11-23 09:35+0700\n"
 "Last-Translator: UKH Technologies <ukhtechnologies@gmail.com>\n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
@@ -36,8 +36,8 @@ msgstr "Permintaan gagal"
 msgid "[DOWN] %s is offline!"
 msgstr "[DOWN] %s sedang offline!"
 
-msgid "Uptime Alert: %s is DOWN\n\nSite: %s\nDetected at: %s\nError: %s\nResponse time: %sms\n\nPlease check your site immediately.\nDashboard: %s"
-msgstr "Peringatan Uptime: %s sedang DOWN\n\nSitus: %s\nTerdeteksi pada: %s\nKesalahan: %s\nWaktu respons: %sms\n\nSegera periksa situs Anda.\nDasbor: %s"
+msgid "Uptime Alert: %1$s is DOWN\n\nSite: %2$s\nDetected at: %3$s\nError: %4$s\nResponse time: %5$sms\n\nPlease check your site immediately.\nDashboard: %6$s"
+msgstr "Peringatan Uptime: %1$s sedang DOWN\n\nSitus: %2$s\nTerdeteksi pada: %3$s\nKesalahan: %4$s\nWaktu respons: %5$sms\n\nSegera periksa situs Anda.\nDasbor: %6$s"
 
 msgid "No response"
 msgstr "Tidak ada respons"
@@ -45,8 +45,8 @@ msgstr "Tidak ada respons"
 msgid "[UP] %s is back online"
 msgstr "[UP] %s kembali online"
 
-msgid "Uptime Alert: %s is back ONLINE\n\nSite: %s\nRestored at: %s\nDowntime duration: %s\nResponse time: %sms\n\nDashboard: %s"
-msgstr "Peringatan Uptime: %s kembali ONLINE\n\nSitus: %s\nPulih pada: %s\nDurasi downtime: %s\nWaktu respons: %sms\n\nDasbor: %s"
+msgid "Uptime Alert: %1$s is back ONLINE\n\nSite: %2$s\nRestored at: %3$s\nDowntime duration: %4$s\nResponse time: %5$sms\n\nDashboard: %6$s"
+msgstr "Peringatan Uptime: %1$s kembali ONLINE\n\nSitus: %2$s\nPulih pada: %3$s\nDurasi downtime: %4$s\nWaktu respons: %5$sms\n\nDasbor: %6$s"
 
 msgid "unknown"
 msgstr "tidak diketahui"
@@ -86,8 +86,8 @@ msgstr "Tandai Sudah Teratasi"
 msgid "Your site is UP and running."
 msgstr "Situs Anda UP dan berjalan."
 
-msgid "Last check: %s — %sms"
-msgstr "Pemeriksaan terakhir: %s — %sms"
+msgid "Last check: %1$s — %2$sms"
+msgstr "Pemeriksaan terakhir: %1$s — %2$sms"
 
 msgid "24 Hours"
 msgstr "24 Jam"
@@ -233,14 +233,137 @@ msgstr "Pesan uji terkirim. Periksa Telegram."
 msgid "Test failed. Check the bot token and chat ID."
 msgstr "Pengujian gagal. Periksa token bot dan chat ID."
 
-msgid "Uptime Alert: %s is DOWN\nSite: %s\nDetected at: %s\nError: %s"
-msgstr "Peringatan Uptime: %s sedang DOWN\nSitus: %s\nTerdeteksi pada: %s\nKesalahan: %s"
+msgid "Uptime Alert: %1$s is DOWN\nSite: %2$s\nDetected at: %3$s\nError: %4$s"
+msgstr "Peringatan Uptime: %1$s sedang DOWN\nSitus: %2$s\nTerdeteksi pada: %3$s\nKesalahan: %4$s"
 
-msgid "Uptime Alert: %s is back ONLINE\nSite: %s\nRestored at: %s\nDowntime duration: %s"
-msgstr "Peringatan Uptime: %s kembali ONLINE\nSitus: %s\nPulih pada: %s\nDurasi downtime: %s"
+msgid "Uptime Alert: %1$s is back ONLINE\nSite: %2$s\nRestored at: %3$s\nDowntime duration: %4$s"
+msgstr "Peringatan Uptime: %1$s kembali ONLINE\nSitus: %2$s\nPulih pada: %3$s\nDurasi downtime: %4$s"
 
 msgid "Telegram is not configured. Enable it and fill in the bot token and chat ID first."
 msgstr "Telegram belum dikonfigurasi. Aktifkan dulu dan isi token bot serta chat ID."
 
 msgid "UKH Uptime Monitor: test message from %s. Telegram alerts are working."
 msgstr "UKH Uptime Monitor: pesan uji dari %s. Peringatan Telegram berfungsi."
+
+msgid "Every Minute"
+msgstr "Setiap Menit"
+
+msgid "Check Interval"
+msgstr "Interval Pemeriksaan"
+
+msgid "Every 5 minutes (free)"
+msgstr "Setiap 5 menit (gratis)"
+
+msgid "Every 1 minute (Pro)"
+msgstr "Setiap 1 menit (Pro)"
+
+msgid "How often the site is checked. 1-minute checks need an active Pro license — and a real server cron for true 1-minute timing, since WP-Cron only runs when the site gets visits."
+msgstr "Seberapa sering situs diperiksa. Cek 1 menit butuh lisensi Pro aktif — dan cron server asli untuk timing 1 menit yang sesungguhnya, karena WP-Cron hanya berjalan saat situs dikunjungi."
+
+msgid "UKH Uptime Monitor Pro"
+msgstr "UKH Uptime Monitor Pro"
+
+msgid "Pro is active. 1-minute checks and the PHP2Shell check are unlocked."
+msgstr "Pro aktif. Cek 1 menit dan cek PHP2Shell terbuka."
+
+msgid "Pro unlocks 1-minute checks, the PHP2Shell security check, and multi-site monitoring (coming soon)."
+msgstr "Pro membuka cek 1 menit, cek keamanan PHP2Shell, dan monitoring multi-situs (segera hadir)."
+
+msgid "Get Pro — $19/year"
+msgstr "Dapatkan Pro — $19/tahun"
+
+msgid "License Key"
+msgstr "Kunci Lisensi"
+
+msgid "Enter the license key you received after buying Pro, then click Activate."
+msgstr "Masukkan kunci lisensi yang Anda terima setelah membeli Pro, lalu klik Aktifkan."
+
+msgid "Invalid license key format. A Pro key looks like UKH-PRO-XXXX-XXXX-XXXX."
+msgstr "Format kunci lisensi tidak valid. Kunci Pro terlihat seperti UKH-PRO-XXXX-XXXX-XXXX."
+
+msgid "Pro activated. 1-minute checks and the PHP2Shell check are now unlocked."
+msgstr "Pro diaktifkan. Cek 1 menit dan cek PHP2Shell kini terbuka."
+
+msgid "Pro deactivated. The site is back on the free 5-minute checks."
+msgstr "Pro dinonaktifkan. Situs kembali ke cek gratis 5 menit."
+
+msgid "Activating..."
+msgstr "Mengaktifkan..."
+
+msgid "Deactivating..."
+msgstr "Menonaktifkan..."
+
+msgid "Activate"
+msgstr "Aktifkan"
+
+msgid "Deactivate"
+msgstr "Nonaktifkan"
+
+msgid "PHP2Shell Check (Pro)"
+msgstr "Cek PHP2Shell (Pro)"
+
+msgid "PHP2Shell (CVE-2026-109618 and CVE-2026-109619) are critical bugs in PHP that let an attacker take over a website with a single web request. This check compares your PHP version against the fixed releases."
+msgstr "PHP2Shell (CVE-2026-109618 dan CVE-2026-109619) adalah bug kritis di PHP yang memungkinkan penyerang mengambil alih situs hanya dengan satu permintaan web. Cek ini membandingkan versi PHP Anda dengan rilisan perbaikan."
+
+msgid "The PHP2Shell check is a Pro feature."
+msgstr "Cek PHP2Shell adalah fitur Pro."
+
+msgid "Activate a Pro license above to unlock it."
+msgstr "Aktifkan lisensi Pro di atas untuk membukanya."
+
+msgid "The PHP2Shell check is a Pro feature. Activate a Pro license to unlock it."
+msgstr "Cek PHP2Shell adalah fitur Pro. Aktifkan lisensi Pro untuk membukanya."
+
+msgid "Run PHP2Shell Check"
+msgstr "Jalankan Cek PHP2Shell"
+
+msgid "Scanning..."
+msgstr "Memindai..."
+
+msgid "PHP Version"
+msgstr "Versi PHP"
+
+msgid "Verdict"
+msgstr "Hasil"
+
+msgid "VULNERABLE"
+msgstr "RENTAN"
+
+msgid "PATCHED"
+msgstr "SUDAH DIPERBAIKI"
+
+msgid "UNKNOWN"
+msgstr "TIDAK DIKETAHUI"
+
+msgid "Fixed in"
+msgstr "Diperbaiki di"
+
+msgid "Checked at"
+msgstr "Diperiksa pada"
+
+msgid "Recommendation"
+msgstr "Rekomendasi"
+
+msgid "Your PHP version includes the fix for PHP2Shell. Keep PHP updated — new security releases come out regularly."
+msgstr "Versi PHP Anda sudah berisi perbaikan PHP2Shell. Terus perbarui PHP — rilisan keamanan baru keluar secara berkala."
+
+msgid "Your PHP branch is end-of-life and has no official fix. Upgrade to a supported PHP branch (8.2 or newer) and update to its fixed release as soon as possible."
+msgstr "Cabang PHP Anda sudah end-of-life dan tidak ada perbaikan resmi. Segera upgrade ke cabang PHP yang masih didukung (8.2 atau lebih baru) dan perbarui ke rilisan perbaikannya."
+
+msgid "Update PHP to %s or newer on this branch. Ask your host to upgrade PHP, or pick a newer PHP version in your hosting panel."
+msgstr "Perbarui PHP ke %s atau lebih baru di cabang ini. Minta host Anda meng-upgrade PHP, atau pilih versi PHP yang lebih baru di panel hosting."
+
+msgid "No fixed release is known yet for this PHP branch. Check php.net for the latest security release for your branch."
+msgstr "Belum ada rilisan perbaikan yang diketahui untuk cabang PHP ini. Periksa php.net untuk rilisan keamanan terbaru cabang Anda."
+
+msgid "PHP2Shell check complete: %1$s (PHP %2$s)."
+msgstr "Cek PHP2Shell selesai: %1$s (PHP %2$s)."
+
+msgid "Pro activated, but the license server could not be reached. The key will be verified automatically."
+msgstr "Pro diaktifkan, tapi server lisensi tidak bisa dihubungi. Kunci akan diverifikasi otomatis."
+
+msgid "This license key is not valid. Check the key or contact support."
+msgstr "Kunci lisensi ini tidak valid. Periksa kuncinya atau hubungi support."
+
+msgid "Version-based check only: it tells you whether this PHP build is in a vulnerable range. It never sends exploit probes, and it cannot tell whether an attack already happened — check your server access logs if you suspect one."
+msgstr "Hanya cek berbasis versi: cek ini memberi tahu apakah build PHP ini berada dalam rentang yang rentan. Cek ini tidak pernah mengirim exploit probe, dan tidak bisa memberi tahu apakah serangan sudah terjadi — periksa log akses server jika Anda mencurigainya."

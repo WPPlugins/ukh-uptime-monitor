@@ -12,6 +12,10 @@
 .ukhug-badge { padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
 .ukhug-badge-up { background: #d4edda; color: #155724; }
 .ukhug-badge-down { background: #f8d7da; color: #721c24; }
+.ukhug-badge-vulnerable { background: #f8d7da; color: #721c24; }
+.ukhug-badge-patched { background: #d4edda; color: #155724; }
+.ukhug-badge-unknown { background: #fff3cd; color: #856404; }
+.ukhug-alert-pro { background: #fffbeb; border-left: 4px solid #d97706; color: #92400e; }
 .ukhug-actions { margin: 20px 0; }
 .ukhug-settings { max-width: 600px; }
 .ukhug-footer { color: #999; font-size: 12px; margin-top: 20px; }
